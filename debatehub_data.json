@@ -1,0 +1,147 @@
+{
+  "nextParticipantId": 5,
+  "nextTopicId": 3,
+  "nextArgumentId": 7,
+  "securityStats": {
+    "abusiveBlocked": 0,
+    "selfVoteBlocked": 0,
+    "duplicateVoteBlocked": 0
+  },
+  "securityLogs": [
+    {
+      "id": 1,
+      "type": "INFO",
+      "message": "Moderation filter, self-vote guard, and duplicate-vote guard are active.",
+      "actor": "System",
+      "timestamp": "29 Dec 2026, 21:19"
+    }
+  ],
+  "participants": [
+    {
+      "id": "P1",
+      "name": "B. Abhishek",
+      "department": "CSE - Cyber Security"
+    },
+    {
+      "id": "P2",
+      "name": "Ananya Reddy",
+      "department": "CSE - Cyber Security"
+    },
+    {
+      "id": "P3",
+      "name": "Karthik Rao",
+      "department": "CSE - AI & ML"
+    },
+    {
+      "id": "P4",
+      "name": "Meghana Nair",
+      "department": "CSE - Data Science"
+    }
+  ],
+  "topics": [
+    {
+      "id": 1,
+      "title": "Should AI Tools Be Allowed During Engineering Exams?",
+      "category": "Education & AI",
+      "description": "Evaluating whether permitting AI assistants in open-book college exams prepares students for industry or weakens core problem-solving skills.",
+      "createdBy": "B. Abhishek",
+      "createdAt": "29 Dec 2026, 10:15",
+      "teamMembers": {
+        "P1": "FOR",
+        "P2": "AGAINST",
+        "P3": "FOR",
+        "P4": "AGAINST"
+      },
+      "arguments": [
+        {
+          "id": 1,
+          "authorId": "P1",
+          "authorName": "B. Abhishek",
+          "authorDept": "CSE - Cyber Security",
+          "team": "FOR",
+          "content": "Open-problem exams with AI mirror real engineering environments and push faculty to test system design, security analysis, and verification instead of rote syntax.",
+          "voterIds": [
+            "P3",
+            "P4"
+          ],
+          "createdAt": "29 Dec 2026, 10:22"
+        },
+        {
+          "id": 2,
+          "authorId": "P2",
+          "authorName": "Ananya Reddy",
+          "authorDept": "CSE - Cyber Security",
+          "team": "AGAINST",
+          "content": "Strong fundamentals in data structures, networking, and secure coding must be verified independently; over-reliance on AI hides gaps that cause critical vulnerabilities later.",
+          "voterIds": [
+            "P1"
+          ],
+          "createdAt": "29 Dec 2026, 10:28"
+        },
+        {
+          "id": 3,
+          "authorId": "P3",
+          "authorName": "Karthik Rao",
+          "authorDept": "CSE - AI & ML",
+          "team": "FOR",
+          "content": "Students who learn to critique and audit AI-generated code catch subtle bugs faster than students restricted to memorized textbook templates.",
+          "voterIds": [
+            "P2"
+          ],
+          "createdAt": "29 Dec 2026, 10:35"
+        },
+        {
+          "id": 4,
+          "authorId": "P4",
+          "authorName": "Meghana Nair",
+          "authorDept": "CSE - Data Science",
+          "team": "AGAINST",
+          "content": "Timed exams with AI also create fairness challenges unless every student is given equal, proctored access to identical models and tools.",
+          "voterIds": [
+            "P2"
+          ],
+          "createdAt": "29 Dec 2026, 10:41"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Should Social Media Platforms Require Real-Identity Verification?",
+      "category": "Cyber Security",
+      "description": "Balancing online accountability, fraud prevention, and cyberbullying reduction against user privacy, whistleblowing, and free expression.",
+      "createdBy": "Ananya Reddy",
+      "createdAt": "29 Dec 2026, 11:00",
+      "teamMembers": {
+        "P1": "AGAINST",
+        "P2": "FOR"
+      },
+      "arguments": [
+        {
+          "id": 5,
+          "authorId": "P2",
+          "authorName": "Ananya Reddy",
+          "authorDept": "CSE - Cyber Security",
+          "team": "FOR",
+          "content": "Verified identities drastically reduce bot farms, phishing impersonation accounts, and coordinated financial scams targeting everyday users.",
+          "voterIds": [
+            "P3"
+          ],
+          "createdAt": "29 Dec 2026, 11:10"
+        },
+        {
+          "id": 6,
+          "authorId": "P1",
+          "authorName": "B. Abhishek",
+          "authorDept": "CSE - Cyber Security",
+          "team": "AGAINST",
+          "content": "Storing government IDs creates a massive high-value target for data breaches and threatens privacy rights for journalists, researchers, and whistleblowers.",
+          "voterIds": [
+            "P2",
+            "P4"
+          ],
+          "createdAt": "29 Dec 2026, 11:18"
+        }
+      ]
+    }
+  ]
+}

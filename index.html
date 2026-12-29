@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debate Hub — Virtual Debate &amp; Discussion Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 9h8"></path>
+            <path d="M8 13h5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Debate Hub</h1>
+          <p class="brand-subtitle">B. Abhishek · CSE – Cyber Security · NREC</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="connectionPill" title="Connected to localhost backend">
+          <span class="status-dot"></span>
+          <span>localhost</span>
+        </span>
+
+        <div class="participant-control">
+          <label for="activeParticipantSelect" class="sr-only">Active Participant</label>
+          <select id="activeParticipantSelect" title="Switch active participant"></select>
+          <button type="button" class="btn btn-outline" id="openRegisterBtn">+ Register</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <h2>Debate Topics</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="openTopicBtn">+ New Topic</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="topicSearchInput" placeholder="Search topics or category..." />
+        </div>
+        <div class="topic-list" id="topicList" role="listbox" aria-label="Debate topics"></div>
+      </div>
+
+      <div class="sidebar-card security-card">
+        <div class="sidebar-header">
+          <div class="shield-heading">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <h2>Security Shield</h2>
+          </div>
+          <button type="button" class="btn-link" id="openLogsBtn">Audit Log</button>
+        </div>
+        <p class="security-caption">Active policy enforcement on every submission and vote.</p>
+        <div class="security-grid">
+          <div class="sec-stat">
+            <span class="sec-value" id="statAbusive">0</span>
+            <span class="sec-label">Abusive Blocked</span>
+          </div>
+          <div class="sec-stat">
+            <span class="sec-value" id="statSelfVote">0</span>
+            <span class="sec-label">Self-Votes</span>
+          </div>
+          <div class="sec-stat">
+            <span class="sec-value" id="statDuplicateVote">0</span>
+            <span class="sec-label">Duplicates</span>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button type="button" class="btn-link muted" id="resetDemoBtn">Reset Demo Data</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace" id="workspace">
+      <div class="empty-state" id="emptyState" hidden>
+        <h2>No debate topic selected</h2>
+        <p>Create a new topic from the left panel to begin structured FOR vs AGAINST debate.</p>
+      </div>
+
+      <div id="topicView">
+        <article class="card topic-hero">
+          <div class="topic-meta-row">
+            <span class="category-chip" id="topicCategory"></span>
+            <span class="topic-meta" id="topicMeta"></span>
+          </div>
+          <h2 class="topic-title" id="topicTitle"></h2>
+          <p class="topic-description" id="topicDescription"></p>
+
+          <div class="team-bar">
+            <div class="team-bar-label">
+              <span>Your stance for this debate:</span>
+              <strong id="currentTeamBadge">Not joined</strong>
+            </div>
+            <div class="team-buttons">
+              <button type="button" class="btn team-btn team-for" id="joinForBtn">
+                Join FOR <span class="count-pill" id="forMemberCount">0</span>
+              </button>
+              <button type="button" class="btn team-btn team-against" id="joinAgainstBtn">
+                Join AGAINST <span class="count-pill" id="againstMemberCount">0</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card results-card">
+          <div class="results-header">
+            <div>
+              <h3>Live Discussion &amp; Voting Results</h3>
+              <p class="results-sub" id="resultsSubtitle"></p>
+            </div>
+            <span class="leader-badge" id="leaderBadge">TIE</span>
+          </div>
+          <div class="vote-bar" role="img" aria-label="FOR versus AGAINST vote distribution">
+            <div class="vote-bar-for" id="voteBarFor" style="width: 50%"></div>
+            <div class="vote-bar-against" id="voteBarAgainst" style="width: 50%"></div>
+          </div>
+          <div class="vote-legend">
+            <span class="legend-for"><strong id="forVotesText">0 votes</strong> (<span id="forPctText">50%</span>) · Team FOR</span>
+            <span class="legend-against">Team AGAINST · <strong id="againstVotesText">0 votes</strong> (<span id="againstPctText">50%</span>)</span>
+          </div>
+        </article>
+
+        <article class="card composer-card">
+          <div class="composer-header">
+            <h3>Post an Argument</h3>
+            <span class="composer-guard">Protected by profanity filter</span>
+          </div>
+          <form id="argumentForm">
+            <textarea
+              id="argumentInput"
+              rows="3"
+              maxlength="800"
+              placeholder="Write a clear, respectful, evidence-based argument for your team..."
+            ></textarea>
+            <div class="composer-alert" id="composerAlert" hidden></div>
+            <div class="composer-footer">
+              <span class="char-counter" id="charCounter">0 / 800</span>
+              <button type="submit" class="btn btn-primary" id="postArgumentBtn">Post Argument</button>
+            </div>
+          </form>
+        </article>
+
+        <div class="tabs-bar">
+          <div class="tabs" role="tablist" aria-label="Discussion view">
+            <button type="button" class="tab active" data-tab="split" role="tab">Side-by-Side</button>
+            <button type="button" class="tab" data-tab="all" role="tab">All Arguments</button>
+            <button type="button" class="tab" data-tab="for" role="tab">FOR Team</button>
+            <button type="button" class="tab" data-tab="against" role="tab">AGAINST Team</button>
+            <button type="button" class="tab" data-tab="results" role="tab">Results Summary</button>
+          </div>
+          <span class="arg-total-label" id="argTotalLabel"></span>
+        </div>
+
+        <div id="discussionContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Register Participant Modal -->
+  <div class="modal-backdrop" id="registerModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+      <div class="modal-header">
+        <h3 id="registerModalTitle">Register New Participant</h3>
+        <button type="button" class="icon-close" data-close="registerModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required minlength="2" maxlength="50" placeholder="e.g., Sai Kiran" />
+        </div>
+        <div class="form-group">
+          <label for="regDept">Department / Roll No.</label>
+          <input type="text" id="regDept" maxlength="60" value="CSE - Cyber Security" placeholder="CSE - Cyber Security" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="registerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register &amp; Switch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Topic Modal -->
+  <div class="modal-backdrop" id="topicModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+      <div class="modal-header">
+        <h3 id="topicModalTitle">Create Debate Topic</h3>
+        <button type="button" class="icon-close" data-close="topicModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="topicForm">
+        <div class="form-group">
+          <label for="newTopicTitle">Debate Motion / Title</label>
+          <input type="text" id="newTopicTitle" required minlength="6" maxlength="140" placeholder="e.g., Should Colleges Adopt Open-Source OS Only?" />
+        </div>
+        <div class="form-group">
+          <label for="newTopicCategory">Category</label>
+          <select id="newTopicCategory">
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="Education & AI">Education &amp; AI</option>
+            <option value="Technology">Technology</option>
+            <option value="Ethics & Privacy">Ethics &amp; Privacy</option>
+            <option value="Campus Life">Campus Life</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newTopicDesc">Context / Description (optional)</label>
+          <textarea id="newTopicDesc" rows="3" maxlength="360" placeholder="Briefly frame what both FOR and AGAINST teams should address..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="topicModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Security Audit Log Modal -->
+  <div class="modal-backdrop" id="logsModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="logsModalTitle">
+      <div class="modal-header">
+        <h3 id="logsModalTitle">Moderation &amp; Security Audit Log</h3>
+        <button type="button" class="icon-close" data-close="logsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="logs-list" id="logsList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close="logsModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
